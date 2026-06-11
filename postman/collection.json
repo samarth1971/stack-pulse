@@ -1,0 +1,32 @@
+{
+  "info": {
+    "_postman_id": "a9bf19d8-888e-4a81-9b19-482f716612df",
+    "name": "StackPulse Live Testing Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Emit Random Server Ingestion Pulse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"server_name\": \"production-k8s-node-{{$randomInt}}\",\n    \"cpu_usage\": {{$randomInt}},\n    \"ram_usage\": {{$randomInt}},\n    \"status\": \"healthy\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/ping",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "ping"]
+        }
+      }
+    }
+  ]
+}
